@@ -120,6 +120,14 @@ Targets: 12 of 15 correct, and 4 of 5 video answers landing on the right moment.
 |---|---|---|---|
 | 1 | [reports/run-20261208-1549.md](reports/run-20261208-1549.md) (questions-run1.json, original code) | **12 / 15** | **4 / 5** |
 | 2 | [reports/run-20261208-1622.md](reports/run-20261208-1622.md) (questions-run1.json, fixed code) | **14 / 15**, and no wrong answer `done` | **5 / 5** |
+| **3 (submitted)** | [**reports/run-20261208-1627.md**](reports/run-20261208-1627.md) ([questions.json](questions.json), the required mix) | **13 / 15**, and no wrong answer `done` | **4 / 5** |
+
+**Run 3 is the submitted evaluation**: it uses the final question set in [questions.json](questions.json). Its two misses:
+
+- **v03** again quoted the runner's abandoned "early days" strategy (60 g per hour at 9:27) instead of the moment at 3:33. It now adds that the approach "didn't work well for them at first", so the new instruction partly helped, but it still chose the wrong passage. Its status was `partial` (the quote was stitched together with "…", so it was not word for word): a wrong answer, but not a `done` one.
+- **n02** (results of a race that has not been run) was answered correctly, "No one has finished the 2027 Shiprock Marathon yet", but ended `done`, where the expected answer requires not done: the status line did not recognise "Not yet available". It now does ("not yet available", "yet to happen", "no one has finished … yet"). Re-scoring all three runs' saved answers with this fix changes only n02 in run 3, to `partial`.
+
+Run 3 also shows the status line catching a real citation problem: **w03** was right, but cited a B.A.A. page the agent never read, so it ended `partial`.
 
 What went wrong in run 1, and what changed:
 

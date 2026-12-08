@@ -161,7 +161,9 @@ ADMITS_GAP = re.compile(
     r"|unable to (?:find|verify|confirm|see|determine|access)|no (?:information|relevant)"
     r"|did(?: not|n't|n’t) find|(?:do not|don't|don’t) have access"
     r"|(?:has|have|is|are)(?: not|n't|n’t)(?: yet)? (?:happened|taken place|been (?:held|run|published|released))"
-    r"|(?:are|is)(?: not|n't|n’t)(?: yet)? available|no results (?:are|have been|yet)", re.I)
+    r"|(?:are|is)(?: not|n't|n’t)(?: yet)? available|not yet (?:available|happened|been|run|held)"
+    r"|\byet to (?:happen|take place|be (?:held|run|published))|no one has (?:finished|run)\b.{0,60}\byet"
+    r"|no results (?:are|have been|yet)", re.I)
 
 
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
