@@ -118,7 +118,8 @@ Targets: 12 of 15 correct, and 4 of 5 video answers landing on the right moment.
 
 | Run | Report | Correct | Right moment (video) |
 |---|---|---|---|
-| 1 | [reports/run-20261208-1549.md](reports/run-20261208-1549.md) | **12 / 15** | **4 / 5** |
+| 1 | [reports/run-20261208-1549.md](reports/run-20261208-1549.md) (questions-run1.json, original code) | **12 / 15** | **4 / 5** |
+| 2 | [reports/run-20261208-1622.md](reports/run-20261208-1622.md) (questions-run1.json, fixed code) | **14 / 15**, and no wrong answer `done` | **5 / 5** |
 
 What went wrong in run 1, and what changed:
 
