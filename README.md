@@ -98,7 +98,13 @@ Targets: 12 of 15 correct, and 4 of 5 video answers landing on the right moment.
 
 | Run | Report | Correct | Right moment (video) |
 |---|---|---|---|
-| 1 | [reports/run-20261208-1549.md](reports/run-20261208-1549.md) | to be marked | to be marked |
+| 1 | [reports/run-20261208-1549.md](reports/run-20261208-1549.md) | **12 / 15** | **4 / 5** |
+
+What went wrong in run 1, and what changed:
+
+- **n01, a question no source can answer, ended in `done`.** The answer was right ("I can't see your email, so I can't determine whether you were selected"), but the status line only recognised phrases like "can't find" and "can't know". `check_status` now also treats "can't see", "can't determine", "can't tell" and "don't have access" as an admitted gap. Re-scoring run 1's saved answers with the fix turns n01 into `partial` and changes nothing else.
+- **m01 was wrong but ended in `done`.** It cited the right race date and the right plan, then started week 1 on January 4, 2027, which leaves only 17 weeks. The sources were real, so the status line could not catch it: this is its known limit (it checks sources, not arithmetic), and the reason every answer is also marked by hand.
+- **v03 landed on the wrong moment.** The fuelling video has four runners; the agent quoted a different runner (60 g per hour at 9:27) than the expected moment (60 to 70 g per hour at 3:33). The question says "one runner", which allows both, so the wording of the question is part of the problem.
 
 ## Tracing
 
