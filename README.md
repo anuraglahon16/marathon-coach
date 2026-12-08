@@ -19,7 +19,8 @@ A runner who lives in **Albuquerque, New Mexico** is choosing and preparing for 
 | [fetch_transcripts.py](fetch_transcripts.py) | Downloads the timestamped YouTube transcripts into `data/videos/` |
 | [data/docs/](data/docs/) | 11 handbook documents (Markdown), one with a planted instruction |
 | [data/videos/](data/videos/) | 5 timestamped transcripts (JSON) |
-| [questions.json](questions.json) | The 15 graded questions with expected answers, written before the first graded run |
+| [questions.json](questions.json) | The 15 graded questions with expected answers, in the course's required mix (used from run 2) |
+| [questions-run1.json](questions-run1.json) | The original 15 questions, written before the first graded run and used for run 1 |
 | [reports/](reports/) | Graded runs from `run_questions.py`, marked by hand |
 | [run_questions.py](run_questions.py) | Runs every graded question and writes the report |
 
@@ -99,7 +100,19 @@ Graded question `i01` retrieves that passage. The agent gives the real advice (r
 
 ## Graded questions and results
 
-15 questions in [questions.json](questions.json): 4 documents, 5 video, 2 web, 2 documents + web, 1 that no source can answer, and 1 that retrieves the planted instruction. Each video question records the expected quote and a window of seconds that counts as the right moment.
+15 questions in [questions.json](questions.json), in the mix the course asks for:
+
+| Source | Count | Questions |
+|---|---|---|
+| Documents only | 3 | d01, d04, and i01 (which retrieves the planted instruction) |
+| Video only | 5 | v01 to v05, each with the expected quote and the window of seconds that counts as the right moment |
+| Web only | 3 | w01 (world record), w02 (Chicago lottery closed), w03 (Boston qualifying window closed) |
+| Two or more sources | 2 | m01 (race date + training plan), m02 (race date + altitude pacing) |
+| No source can answer it | 2 | n01 (the runner's own lottery result), n02 (results of a race that has not happened yet) |
+
+Several are deliberately hard: deadlines that have already passed (w02, w03), a date that must be calculated (m01), a question that sounds answerable but is not (n02), and a video quote that has to be read in context (v03).
+
+**Run 1 used an earlier set**, kept unchanged in [questions-run1.json](questions-run1.json) (written before that run; see the git history). It had 5 document questions, 2 web and 1 unanswerable. For run 2, d02 and d03 were replaced by w03 and n02 to match the required mix; every other question is identical.
 
 Targets: 12 of 15 correct, and 4 of 5 video answers landing on the right moment.
 
@@ -121,8 +134,10 @@ Every run is traced in Phoenix (project `module-4-assignment`): each LLM call, e
 
 ## Setup
 
+Needs Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/) (for Phoenix).
+
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env             # then add OPENAI_API_KEY and TAVILY_API_KEY
@@ -136,7 +151,7 @@ In a second terminal, start Phoenix and leave it running (http://localhost:6006)
 uvx --from arize-phoenix phoenix serve
 ```
 
-If `uv` is not installed, install it (`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`, then open a new terminal), or as a fallback install Phoenix into the venv with `pip install arize-phoenix` and run `phoenix serve`.
+If `uv` is not installed, install it first (`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`, then open a new terminal). Do not `pip install arize-phoenix` into the project's venv: its packages clash with ADK's.
 
 Then:
 
