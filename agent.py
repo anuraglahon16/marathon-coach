@@ -126,8 +126,10 @@ agent = Agent(
 
 EMPTY_RESULTS = ("No relevant passage found", "No relevant moment found", "No results found")
 ADMITS_GAP = re.compile(
-    r"could(?: not|n't) (?:find|verify|confirm)|can(?:not|'t|’t) (?:find|know|verify|confirm)"
-    r"|unable to (?:find|verify|confirm)|no (?:information|relevant)|did(?: not|n't|n’t) find", re.I)
+    r"could(?: not|n't|n’t) (?:find|verify|confirm|see|determine|tell)"
+    r"|can(?:not|'t|’t) (?:find|know|verify|confirm|see|determine|tell|access)"
+    r"|unable to (?:find|verify|confirm|see|determine|access)|no (?:information|relevant)"
+    r"|did(?: not|n't|n’t) find|(?:do not|don't|don’t) have access", re.I)
 
 
 def _norm(text: str) -> str:
