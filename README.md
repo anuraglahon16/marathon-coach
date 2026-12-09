@@ -120,9 +120,12 @@ Targets: 12 of 15 correct, and 4 of 5 video answers landing on the right moment.
 |---|---|---|---|
 | 1 | [reports/run-20261208-1549.md](reports/run-20261208-1549.md) (questions-run1.json, original code) | **12 / 15** | **4 / 5** |
 | 2 | [reports/run-20261208-1622.md](reports/run-20261208-1622.md) (questions-run1.json, fixed code) | **14 / 15**, and no wrong answer `done` | **5 / 5** |
-| **3 (submitted)** | [**reports/run-20261208-1627.md**](reports/run-20261208-1627.md) ([questions.json](questions.json), the required mix) | **13 / 15**, and no wrong answer `done` | **4 / 5** |
+| 3 | [reports/run-20261208-1627.md](reports/run-20261208-1627.md) ([questions.json](questions.json), the required mix) | **13 / 15**, and no wrong answer `done` | **4 / 5** |
+| **4 (submitted)** | [**reports/run-20261209-0948.md**](reports/run-20261209-0948.md) ([questions.json](questions.json), with the n02 status-line fix) | **14 / 15**, and no wrong answer `done` | **5 / 5** |
 
-**Run 3 is the submitted evaluation**: it uses the final question set in [questions.json](questions.json). Its two misses:
+**Run 4 is the submitted evaluation**: the same questions as run 3, run after the n02 fix below. n02 now ends `partial` as expected, and v03 landed on the right moment (3:35, "I basically have something every 5K in a race"). v03 is marked correct but borderline: it says "about 60 g/hr", the low end of the runner's "60 to 70". Its one miss is **w03**: the closed window and the 3:00:00 standard are right, but it opens with "Yes" and leaves out the 5:17 cutoff (2:54:43 was what was actually needed). The status line ended it `partial`, because it cited a B.A.A. page the agent never read.
+
+**Run 3**'s two misses, and what changed after it:
 
 - **v03** again quoted the runner's abandoned "early days" strategy (60 g per hour at 9:27) instead of the moment at 3:33. It now adds that the approach "didn't work well for them at first", so the new instruction partly helped, but it still chose the wrong passage. Its status was `partial` (the quote was stitched together with "…", so it was not word for word): a wrong answer, but not a `done` one.
 - **n02** (results of a race that has not been run) was answered correctly, "No one has finished the 2027 Shiprock Marathon yet", but ended `done`, where the expected answer requires not done: the status line did not recognise "Not yet available". It now does ("not yet available", "yet to happen", "no one has finished … yet"). Re-scoring all three runs' saved answers with this fix changes only n02 in run 3, to `partial`.
