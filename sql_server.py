@@ -65,5 +65,34 @@ def run_query(sql: str) -> str:
     return f"SQL: {statement}\nColumns: {cols}\n" + "\n".join(map(str, rows[:MAX_ROWS])) + more
 
 
+WEEKLY_SQL = (
+    "SELECT date(date, '-' || ((CAST(strftime('%w', date) AS INTEGER) + 6) % 7) || ' days') AS week_start, "
+    "SUM(miles) AS miles, COUNT(*) AS runs, MAX(miles) AS longest_run "
+    "FROM runs GROUP BY week_start ORDER BY week_start"
+)
+
+
+@mcp.tool()
+def weekly_mileage(weeks: int = 4) -> str:
+    """Training weeks (Monday to Sunday) from the run log: total miles, number of runs, longest run, and the
+    percent change in miles from the week before. Returns the most recent `weeks` weeks (1 to 52).
+    Use this for weekly mileage and the 10 percent rule instead of writing your own SQL."""
+    try:
+        weeks = max(1, min(int(weeks), 52))
+    except (TypeError, ValueError):
+        return "Error: weeks must be a whole number from 1 to 52."
+    with connect() as conn:  # the same read-only connection; one fixed SELECT, no SQL from the caller
+        rows = conn.execute(WEEKLY_SQL).fetchall()
+    if not rows:
+        return "No runs in the log."
+    lines, previous = [], None
+    for week_start, miles, runs, longest in rows:
+        change = "first week in the log" if previous is None else f"{(miles - previous) / previous * 100:+.1f}% vs week before"
+        lines.append(f"{week_start} | {miles} miles | {runs} runs | longest {longest} miles | {change}")
+        previous = miles
+    return (f"SQL: {WEEKLY_SQL}\nWeek starting (Monday) | miles | runs | longest run | change\n"
+            + "\n".join(lines[-weeks:]))
+
+
 if __name__ == "__main__":
     mcp.run(transport="stdio")

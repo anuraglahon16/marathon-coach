@@ -1,0 +1,5 @@
+shoe_id,brand,model,start_date,miles_before_log,retired
+1,Nike,Pegasus 41,2026-03-02,280,0
+2,Saucony,Endorphin Speed 4,2026-08-15,60,0
+3,Hoka,Clifton 9,2025-11-01,410,1
+4,Brooks,Ghost 16,2026-11-01,0,0
